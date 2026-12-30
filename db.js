@@ -89,6 +89,8 @@
     var w = o && o.orderField && o.limitN, L = { c: c, cb: cb, ids: {}, s: { where: o && o.where, orderField: w ? o.orderField : null, limitN: w ? o.limitN : null } }, ds = run(c, L.s);
     ds.forEach(function (d) { L.ids[d.id] = 1; }); cL.push(L);
     var first = ds.map(function (d) { return { type: 'added', docId: d.id, data: clone(d.data) }; });
+    /* энэ төхөөрөмж дээр үлдсэн ч сервер дээр байхгүй (өөр газар устгасан) бичлэгийг хасна; илгээгдээгүй нь col()-д байгаа тул хасагдахгүй */
+    try { if (c === 'users') { var nm = {}; Object.keys(col(c)).forEach(function (i) { nm[col(c)[i].name] = 1; }); STATE.users = STATE.users.filter(function (u) { return nm[u.name] || (me && u.name === me.name); }); } else (STATE[c] || []).forEach(function (r) { if (r && r.id && col(c)[String(r.id)] === undefined) first.push({ type: 'removed', docId: String(r.id), data: {} }); }); } catch (e) {}
     setTimeout(function () { safe(function () { if (window.__fbNoteConn) window.__fbNoteConn(online === false); }); safe(function () { cb(first, Object.keys(L.ids), true, false, true); }); }, 0);
     return function () { cL = cL.filter(function (x) { return x !== L; }); };
   };
