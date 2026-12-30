@@ -1,0 +1,7 @@
+@font-face{font-family:MtIcons;src:url(https://cdn.jsdelivr.net/npm/@fontsource/noto-emoji@6.0.0/files/noto-emoji-emoji-500-normal.woff2) format('woff2');font-display:block;unicode-range:U+231A-23FF,U+2600-26FF,U+2702-27BF,U+2B05-2B55,U+1F000-1FAFF,U+FE0F,U+200D}
+html,body,button,input,select,textarea,optgroup,option{font-family:'Nunito',MtIcons,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.ni-icon svg{width:16px;height:16px;display:block}
+.btn-p,.btn-p:hover,.ni.active .ni-icon,.greet .btn,.hdr-logout:hover{color:#fff}
+.li-av,.empty-em{color:var(--orange-dark)}
+.empty-em{opacity:.55}
+.ni-badge:empty{display:none!important}
