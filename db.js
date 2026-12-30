@@ -68,9 +68,9 @@
     }, function () { q.busy = false; conn(false); });
   }
   function write(c, i, d, x) {
-    i = String(i); var k = c + '\n' + i, ch = {}; if (x) delete col(c)[i]; else col(c)[i] = clone(d);
+    i = String(i); var k = c + '\n' + i, ch = {}, old = clone(col(c)[i]) || {}; if (x) delete col(c)[i]; else col(c)[i] = clone(d);
     ch[c] = {}; ch[c][i] = 1; notify(ch);
-    return new Promise(function (ok, no) { var p = queue[k]; queue[k] = { c: c, i: i, d: x ? {} : clone(d), x: x, ok: [ok], no: [no] }; if (p) { queue[k].ok = (p.ok || []).concat(ok); queue[k].no = (p.no || []).concat(no); } saveQueue(); if (p && p.busy) { var t = setInterval(function () { if (!p.busy) { clearInterval(t); send(k); } }, 50); } else send(k); });
+    return new Promise(function (ok, no) { var p = queue[k]; queue[k] = { c: c, i: i, d: x ? old : clone(d), x: x, ok: [ok], no: [no] }; if (p) { queue[k].ok = (p.ok || []).concat(ok); queue[k].no = (p.no || []).concat(no); } saveQueue(); if (p && p.busy) { var t = setInterval(function () { if (!p.busy) { clearInterval(t); send(k); } }, 50); } else send(k); });
   }
   setInterval(function () { if (started) Object.keys(queue).forEach(send); }, 5000);
   window.addEventListener('beforeunload', function (e) { if (Object.keys(queue).length) { e.preventDefault(); e.returnValue = ''; } });

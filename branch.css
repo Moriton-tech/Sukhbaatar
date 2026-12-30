@@ -4,4 +4,5 @@ html,body,button,input,select,textarea,optgroup,option{font-family:'Nunito',MtIc
 .btn-p,.btn-p:hover,.ni.active .ni-icon,.greet .btn,.hdr-logout:hover{color:#fff}
 .li-av,.empty-em{color:var(--orange-dark)}
 .empty-em{opacity:.55}
+.ni-badge,.ni-badge.b-p,.ni-badge.b-g{color:#fff}
 .ni-badge:empty{display:none!important}
